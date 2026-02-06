@@ -1,0 +1,29 @@
+.nav-tabs .nav-link {
+  color: #1a1a1a;
+  border-color: #dee2e6 #dee2e6 #fff;
+}
+
+.nav-tabs .nav-link:hover {
+  border-color: #e9ecef #e9ecef #dee2e6;
+  color: #0d6efd;
+}
+
+.nav-tabs .nav-link.active {
+  color: black;
+  font-weight: bold;
+  background-color: #fff;
+  border-color: #dee2e6 #dee2e6 #fff;
+}
+
+.btn-close-sm {
+  font-size: 0.65rem;
+}
+
+.tab-content {
+  min-height: 120px;
+}
+
+.tab-content-item {
+  margin-right: 0.5em;
+  margin-bottom: 0.2em;
+}

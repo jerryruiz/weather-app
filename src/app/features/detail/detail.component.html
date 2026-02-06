@@ -1,0 +1,13 @@
+<app-dashboard-details-hero></app-dashboard-details-hero>
+
+<div class="container py-4">
+  @if (loading()) {
+    <app-weather-spinner></app-weather-spinner>
+  } @else if (error()) {
+    <app-error-details [error]="error()"></app-error-details>
+  } @else if (data(); as weatherData) {
+    <h1 class="h4 mb-4">{{ weatherData.cityName }} ({{ weatherData.zipCode }})</h1>
+    <app-weather-card [w]="weatherData"></app-weather-card>
+    <app-weather-card-details [w]="weatherData"></app-weather-card-details>
+  }
+</div>

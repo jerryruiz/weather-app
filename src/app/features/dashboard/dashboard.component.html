@@ -1,0 +1,76 @@
+<app-dashboard-hero (openAddLocation)="openAddLocation()"></app-dashboard-hero>
+
+<div class="container py-4">
+  @if (tabsList().length > 0) {
+    <app-tabs
+      [tabs]="tabsList()"
+      (tabClosed)="onTabCloseRequest($event)"
+      (activeTabChange)="onActiveTabChange($event)"
+    >
+      @for (loc of locationService.locations(); track loc.zipCode) {
+        <ng-template [appTabContent]="loc.zipCode">
+          @if (getWeather(loc.zipCode); as w) {
+            <app-weather-card [zipCode]="loc.zipCode" [w]="w"></app-weather-card>
+          } @else {
+            <app-weather-spinner></app-weather-spinner>
+          }
+        </ng-template>
+      }
+    </app-tabs>
+  } @else {
+    <div class="alert alert-warning">No hay ubicaciones añadidas</div>
+  }
+</div>
+
+<app-modal
+  [visible]="showAddModal()"
+  title="Añadir ubicación"
+  type="confirm"
+  primaryLabel="Añadir"
+  secondaryLabel="Cancelar"
+  (primaryClick)="confirmAddLocation()"
+  (secondaryClick)="cancelAddLocation()"
+>
+  <p class="mb-2 text-black">Ingrese el zip code</p>
+  <input
+    type="text"
+    class="form-control rounded-[0.5rem] bg-white"
+    [value]="newZip()"
+    (input)="newZip.set($any($event.target).value)"
+    placeholder="Zip Code (5 digits)"
+    maxlength="5"
+    aria-label="Zip Code"
+  />
+</app-modal>
+
+<app-modal
+  [visible]="showCloseConfirmModal()"
+  title="Cerrar ubicación"
+  type="confirm"
+  primaryLabel="Cerrar"
+  secondaryLabel="Cancelar"
+  (primaryClick)="confirmCloseTab()"
+  (secondaryClick)="cancelCloseTab()"
+>
+  <p class="mb-0">¿Desea quitar esta ubicación de la lista?</p>
+</app-modal>
+
+<app-modal
+  [visible]="showSuccessModal()"
+  title="Listo"
+  type="success"
+  primaryLabel="Aceptar"
+  (primaryClick)="closeSuccess()"
+>
+  <p class="mb-0">{{ modalMessage() }}</p>
+</app-modal>
+
+<app-modal
+  [visible]="showErrorModal()"
+  title="Error"
+  type="error"
+  primaryLabel="Aceptar"
+  (primaryClick)="closeError()"
+>
+  <p class="mb-0">{{ modalMessage() }}</p>
+</app-modal>

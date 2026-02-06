@@ -1,0 +1,26 @@
+<section class="mb-4 mt-4" aria-labelledby="forecast-heading">
+  <h2 id="forecast-heading" class="h5 mb-3">Pronóstico 5 días</h2>
+  <div class="row g-3">
+    @for (day of w()?.forecast; track day.date) {
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 card-title">{{ formatDate(day.date) }}</h3>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <img [src]="getIconUrl(day.icon)" [alt]="day.description" class="forecast-icon" />
+              <span class="text-muted small">{{ day.description }}</span>
+            </div>
+            <ul class="list-unstyled small mb-0">
+              <li><strong>Máx:</strong> {{ day.highTemp }}°F</li>
+              <li><strong>Mín:</strong> {{ day.lowTemp }}°F</li>
+              <li><strong>Humedad:</strong> {{ day.humidity }}%</li>
+              <li><strong>Prob. precipitación:</strong> {{ day.pop }}%</li>
+              <li><strong>Viento:</strong> {{ day.windSpd }} mph</li>
+              <li><strong>UV:</strong> {{ day.uv }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

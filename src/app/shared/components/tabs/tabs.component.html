@@ -1,0 +1,22 @@
+<ul class="nav nav-tabs mb-0 align-items-center" role="tablist">
+  @for (tab of tabs(); track tab.id) {
+    <li class="nav-item d-flex align-items-center tab-content-item" role="presentation">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="activeId() === tab.id"
+        (click)="setActive(tab.id)"
+      >
+        {{ tab.label }}
+      </button>
+      <button
+        type="button"
+        class="btn-close btn-close-sm p-0 ms-1 border-0 bg-transparent"
+        (click)="closeTab(tab.id, $event)"
+      ></button>
+    </li>
+  }
+</ul>
+<div class="tab-content border border-top-0 rounded-bottom p-3 bg-white">
+  <ng-container *ngTemplateOutlet="activateTemplate()"></ng-container>
+</div>

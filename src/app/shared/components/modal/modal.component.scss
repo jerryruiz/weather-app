@@ -1,0 +1,25 @@
+.modal.show {
+  background-color: transparent;
+}
+
+.modal-dialog-on-top {
+  position: relative;
+  z-index: 2;
+}
+
+.modal-backdrop {
+  z-index: 1;
+  fill: #1E2935;
+  opacity: 0.4202;
+  mix-blend-mode: multiply;
+}
+
+.modal-content {
+  border: none;
+  background: #FFF;
+  box-shadow: 0 4px 20px 0 rgba(133, 146, 163, 0.30);
+}
+
+.modal-body {
+  color: #1a1a1a;
+}

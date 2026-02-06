@@ -1,0 +1,13 @@
+.current-weather-card {
+  border-radius: 0.5rem;
+}
+
+.weather-icon {
+  width: 5em;
+  height: 5em;
+  object-fit: contain;
+}
+
+.shadow-sm {
+  box-shadow: 0 0.125rem 0.25rem #1a5c7f !important;
+}
